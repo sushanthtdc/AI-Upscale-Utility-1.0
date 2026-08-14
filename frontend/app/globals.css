@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #0a0a0a;
+}
+
+body {
+  @apply bg-void text-ink antialiased;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #ff5a1f;
+  color: #0a0a0a;
+}
+
+/* Thin, flat, industrial scrollbars -- no rounded "AI app" chrome. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border: 2px solid #121212;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Numeric readouts (dimensions, file sizes, slider values) always tabular */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+}
+
+/* Range slider: flat industrial track + square-ish orange thumb */
+.rail {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #2a2a2a;
+  outline: none;
+  border-radius: 0;
+}
+
+.rail::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #ff5a1f;
+  border-radius: 1px;
+  cursor: pointer;
+  margin-top: -5px;
+  transition: transform 0.12s ease;
+}
+.rail::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.rail::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #ff5a1f;
+  border: none;
+  border-radius: 1px;
+  cursor: pointer;
+}
+.rail::-moz-range-track {
+  height: 2px;
+  background: #2a2a2a;
+}
+
+.compare-rail {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  outline: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: ew-resize;
+}
+.compare-rail::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2px;
+  height: 2000px;
+  background: transparent;
+}
+.compare-rail::-moz-range-thumb {
+  width: 2px;
+  height: 2000px;
+  background: transparent;
+  border: none;
+}
+.compare-rail::-moz-range-track {
+  background: transparent;
+}

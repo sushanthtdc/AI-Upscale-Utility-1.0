@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+backend/storage/uploads/*
+backend/storage/results/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/results/.gitkeep
+.env
+.env.local
